@@ -1,0 +1,18 @@
+layout=slam_mixed (9 objects) extractor=generic noise=1.0 ghosts=False  track clearance 0.35 m
+t=   60s lap 0 wp  4 | EKF err 0.031 m | dead-reckon err 1.536 m | landmarks 21
+t=  120s lap 0 wp  8 | EKF err 0.034 m | dead-reckon err 2.345 m | landmarks 23
+
+finished 1 laps in 167 s
+final pose err EKF 0.026 m, 1.3 deg | dead-reckoning 2.45 m
+heading error over the run: mean 1.5 deg, MAX 3.9 deg
+landmarks in map 23 {'round': 5, 'corner': 14, 'blob': 4} | on-object 23 | PHANTOMS 0 | objects covered 9/9
+mean detections/scan 6.41; EKF counters: matched 4096, candidate obs 170, created 24, pruned 1, duplicates blocked 0
+  obj0 cyl r=0.06     at (2.0,0.0) -> mapped (1 landmarks)
+  obj1 box 0.40x0.30  at (1.8,2.4) -> mapped (5 landmarks)
+  obj2 cyl r=0.25     at (-0.8,3.1) -> mapped (1 landmarks)
+  obj3 box 0.60x0.30  at (-2.5,1.0) -> mapped (3 landmarks)
+  obj4 cyl r=0.15     at (-2.4,-1.4) -> mapped (1 landmarks)
+  obj5 box 0.25x0.25  at (-0.5,-2.6) -> mapped (3 landmarks)
+  obj6 box 0.90x0.35  at (1.6,-2.1) -> mapped (3 landmarks)
+  obj7 cyl r=0.35     at (0.0,1.0) -> mapped (1 landmarks)
+  obj8 box 0.50x0.20  at (0.9,-3.3) -> mapped (1 landmarks)

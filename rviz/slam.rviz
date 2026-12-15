@@ -1,0 +1,132 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: false
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan
+      Enabled: true
+      Size (m): 0.03
+      Style: Flat Squares
+      Color: 150; 150; 150
+      Color Transformer: FlatColor
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /scan
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Ground truth landmarks (green)
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ekf_slam/truth
+    - Class: rviz_default_plugins/MarkerArray
+      Name: EKF landmarks (orange)
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ekf_slam/landmarks
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Detections (cyan=pole, magenta=FALSE)
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ekf_slam/detections
+    - Class: rviz_default_plugins/PoseWithCovariance
+      Name: EKF pose + covariance
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ekf_slam/pose
+    - Class: rviz_default_plugins/Path
+      Name: Path - ground truth (green)
+      Enabled: true
+      Color: 0; 220; 60
+      Line Style: Lines
+      Line Width: 0.03
+      Pose Style: None
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ekf_slam/path_truth
+    - Class: rviz_default_plugins/Path
+      Name: Path - EKF (orange)
+      Enabled: true
+      Color: 255; 120; 0
+      Line Style: Lines
+      Line Width: 0.03
+      Pose Style: None
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ekf_slam/path_est
+    - Class: rviz_default_plugins/Path
+      Name: Path - dead-reckoning (red)
+      Enabled: true
+      Color: 230; 30; 30
+      Line Style: Lines
+      Line Width: 0.03
+      Pose Style: None
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ekf_slam/path_dr
+    - Class: rviz_default_plugins/Marker
+      Name: Planned track (cyan)
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ekf_slam/track
+  Enabled: true
+  Global Options:
+    Background Color: 30; 30; 30
+    Fixed Frame: slam_map
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Scale: 80
+      Target Frame: <Fixed Frame>
+      X: 0
+      Y: 0
+    Saved: ~

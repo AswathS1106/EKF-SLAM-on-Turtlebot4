@@ -1,0 +1,146 @@
+# v8 original defaults. Edit then restart the launch. Angles radians unless _deg.
+# q_rate is variance per second; r_var is measurement variance.
+ekf_slam_node:
+  ros__parameters:
+    # Sensor topics, frames and timing
+    odom_topic: /odom
+    scan_topic: /scan
+    truth_topic: /truth/poses
+    truth_model: turtlebot4
+    map_frame: slam_map
+    odom_frame: odom
+    base_frame: base_link
+    layout: slam_landmarks  # Gazebo world name; world:= overrides in simulation
+    show_truth: true
+    use_sim_time: true
+    max_odom_gap: 0.5
+    use_lidar_tf: true  # true: prefer robot TF; false: use offsets below directly
+    lidar_dx: 0.0
+    lidar_dy: 0.0
+    lidar_yaw: 0.0  # radians, LiDAR-to-base; not a guessed calibration
+    blind_from_deg: -180.0  # equal endpoints disable masking
+    blind_to_deg: -150.0
+
+    # EKF covariance and motion
+    q_rate: [0.02, 0.02, 0.01]  # [x, y, heading] variance per second; EKF multiplies by dt
+    r_var: [0.003, 0.005]  # [range variance (m^2), bearing variance (rad^2)]
+    initial_cov_diag: [0.0, 0.0, 0.0]  # initial pose variances [m^2, m^2, rad^2]
+    initial_dt: 0.01  # fallback timestep, seconds; odometry supplies actual dt
+    straight_w_threshold: 1.0e-06
+    measurement_range_floor: 0.3  # minimum range in feature bearing-variance calculation, m
+    min_travel: 0.02
+    min_rot: 0.02
+
+    # Injected odometry noise
+    noise_scale: 0.0  # 0 = no artificial noise; 1 = original injected noise
+    noise_v_std: 0.02  # injected forward-velocity std, m/s
+    noise_w_std: 0.02  # injected yaw-rate std, rad/s
+    w_bias: 0.01  # injected constant yaw-rate bias, rad/s
+    rng_seed: 1
+
+    # Association and landmark management
+    confirm_hits: 4  # observations needed to initialize ordinary candidate
+    cand_radius: 0.2  # candidate association distance, m
+    cand_min_travel: 0.25
+    cand_min_rot: 0.35  # radians; translation OR rotation is required
+    blob_hits: 5
+    blob_min_travel: 0.5
+    blob_min_rot: 0.5
+    prune_range: 2.5
+    prune_misses: 30
+    prune_confirmed: 8
+    gate_match: 6.0  # squared Mahalanobis distance; below this, update
+    gate_new: 13.5  # squared Mahalanobis distance; above this, consider new landmark
+    corner_gate: 0.9  # maximum corner-bisector difference, radians
+    duplicate_corner_dist: 0.1
+    duplicate_round_dist: 0.5
+    duplicate_blob_min_dist: 0.5
+    duplicate_blob_size_factor: 0.6
+    candidate_blob_size_factor: 0.1
+    candidate_drift_factor: 1.5
+    candidate_limit: 80
+    prune_enabled: true  # false disables deletion of old landmarks
+
+    # Generic feature extraction
+    max_range: 5.0
+    blob_max_range: 3.0
+    structure_range: 6.0
+    min_range: 0.3
+    brk_lambda_deg: 10.0
+    noise_sigma: 0.01
+    generic_min_points: 3  # minimum points in a generic cluster
+    min_size: 0.08
+    max_size: 1.5
+    ic_penalty: 3.0
+    ambiguity_margin: 3.0
+    enable_round: true
+    min_round_points: 5
+    min_arc_deg: 90.0
+    max_radius: 0.75
+    round_rms_abs: 0.015
+    round_rms_rel: 0.06
+    radius_hint: 0.0
+    hint_tol: 0.4
+    enable_corner: true
+    enable_structure_corner: true
+    min_edge: 0.08
+    min_edge_points: 3
+    corner_min_deg: 50.0
+    corner_max_deg: 130.0
+    line_rms: 0.02
+    struct_min_edge: 0.4
+    struct_split_tol: 0.04
+    enable_blob: true
+    min_blob_points: 8
+    blob_min_size: 0.15
+    min_depth_step: 0.1
+    min_radius: 0.02
+    round_hint_sigma_factor: 0.1
+    round_free_sigma_factor: 0.3
+    blob_sigma_factor: 0.35  # extra position std as fraction of extent
+    model_range_noise_rate: 0.002
+    vertex_tol_base: 0.08
+    vertex_tol_range_rate: 0.03
+    breakpoint_noise_factor: 3.0
+    full_circle_tol: 0.05
+    extent_exact_max_points: 80
+    corner_split_window: 4
+    struct_min_points: 4
+    occlusion_margin: 0.3
+
+    # Diagnostics and path visualization
+    report_period: 3.0
+    path_publish_period: 1.0
+    path_min_spacing: 0.05
+    path_max_points: 4000
+    false_detection_tol: 0.35
+    map_score_tol: 0.3
+    false_log_limit: 60
+
+track_driver:
+  ros__parameters:
+    # Motion, timing and route
+    odom_topic: /odom
+    cmd_topic: /cmd_vel
+    map_frame: slam_map
+    odom_frame: odom
+    v_max: 0.15  # m/s; launch speed:= overrides this
+    w_max: 0.45  # rad/s
+    k_w: 1.5
+    tol: 0.2  # waypoint arrival tolerance, m
+    laps: 3
+    start_delay: 8.0
+    turn_only_angle: 0.9
+    slow_distance: 0.6
+    min_speed_fraction: 0.35
+    control_period: 0.05
+    track_publish_period: 1.0
+    progress_delta: 0.05
+    progress_timeout: 25.0
+    tf_warn_period: 5.0
+    stop_repeats: 5
+    # flat [x1, y1, x2, y2, ...], map frame; see README
+    waypoints: [-0.8, -0.7, 1.0, -0.8, 2.8, -0.9, 3.0, 1.0, 3.0, 3.0, 0.6, 3.0, 0.6, 2.0, -1.6, 2.0,
+      -1.2, 0.3, -1.0, -0.8, -1.3, -1.6, 0.5, -1.2, -0.8, -0.7]
+    use_sim_time: true
+
